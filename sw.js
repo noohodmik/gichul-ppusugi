@@ -1,6 +1,6 @@
 /* 기출 뿌수기 서비스 워커: 앱 화면과 문제 자료를 기기에 담아 두고 인터넷 없이도 열리게 한다. */
-const VER = 'gb-1.0.0-65f3854bb3';
-const PRE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon.svg", "./certs/index.json", "./certs/elec/data.json?v=c1c3ef1cdc"];
+const VER = 'gb-1.0.0-99a7793c8d';
+const PRE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon.svg", "./certs/index.json", "./certs/elec/data.json?v=c1c3ef1cdc", "./certs/comp1/data.json?v=038665f87a"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VER).then(c => c.addAll(PRE))); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('gb-') && k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
